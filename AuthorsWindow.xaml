@@ -1,0 +1,83 @@
+<Window x:Class="LibraryApp.AuthorsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Управление авторами" 
+        Height="600" 
+        Width="800"
+        WindowStartupLocation="CenterOwner">
+    
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Таблица авторов -->
+        <DataGrid Grid.Row="0" 
+                  Name="AuthorsDataGrid"
+                  AutoGenerateColumns="False"
+                  IsReadOnly="True"
+                  SelectionMode="Single"
+                  Margin="0,0,0,10"
+                  AlternatingRowBackground="LightBlue"
+                  AlternationCount="2">
+            
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Имя" 
+                                    Binding="{Binding FirstName}" 
+                                    Width="1*"/>
+                
+                <DataGridTextColumn Header="Фамилия" 
+                                    Binding="{Binding LastName}" 
+                                    Width="1*"/>
+                
+                <DataGridTextColumn Header="Дата рождения" 
+                                    Binding="{Binding BirthDate, StringFormat={}{0:dd.MM.yyyy}}" 
+                                    Width="1*"/>
+                
+                <DataGridTextColumn Header="Страна" 
+                                    Binding="{Binding Country}" 
+                                    Width="1*"/>
+                
+                <DataGridTextColumn Header="Количество книг" 
+                                    Binding="{Binding Books.Count}" 
+                                    Width="1*"/>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <!-- Панель кнопок -->
+        <StackPanel Grid.Row="1" 
+                    Orientation="Horizontal" 
+                    HorizontalAlignment="Center"
+                    Margin="0,10">
+            
+            <Button Name="AddAuthorButton" 
+                    Content="Добавить автора" 
+                    Width="150" 
+                    Height="35" 
+                    Margin="5"
+                    Click="AddAuthorButton_Click"/>
+            
+            <Button Name="EditAuthorButton" 
+                    Content="Редактировать" 
+                    Width="150" 
+                    Height="35" 
+                    Margin="5"
+                    Click="EditAuthorButton_Click"/>
+            
+            <Button Name="DeleteAuthorButton" 
+                    Content="Удалить" 
+                    Width="150" 
+                    Height="35" 
+                    Margin="5"
+                    Click="DeleteAuthorButton_Click"/>
+            
+            <Button Name="CloseButton" 
+                    Content="Закрыть" 
+                    Width="150" 
+                    Height="35" 
+                    Margin="5"
+                    Click="CloseButton_Click"/>
+        </StackPanel>
+    </Grid>
+</Window>
